@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#102a43" />
+  <meta name="description" content="Reiley relocation road-trip planner: Broomfield, Colorado to Mount Pleasant, South Carolina with three dogs." />
+  <title>Reiley Road Trip · Colorado to South Carolina</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <a class="brand" href="#top" aria-label="Reiley Road Trip home">
+      <span class="brand-mark">R</span>
+      <span>REILEY · ROAD TRIP</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#route">Route</a>
+      <a href="#weather">Weather</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#dogs">Dogs</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#budget">Budget</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+      <div class="hero-content">
+        <p class="eyebrow">THE REILEY RELOCATION · JULY 21–23, 2026</p>
+        <h1>Broomfield, Colorado<br><span>to Mount Pleasant, South Carolina</span></h1>
+        <p class="hero-copy">
+          Three driving days. Two vehicles. Three dogs—including a 100-pound Mastiff.
+          Built around balanced eight-ish-hour legs and hotel policies that actually fit the whole pack.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#hotels">See the hotel plan</a>
+          <a class="button button-ghost" id="hero-map-link" target="_blank" rel="noopener">Open route in Google Maps</a>
+        </div>
+      </div>
+
+      <div class="countdown-card" aria-live="polite">
+        <div>
+          <span class="countdown-label">Departure countdown</span>
+          <strong id="countdown-days">—</strong>
+          <span id="countdown-copy">days to roll</span>
+        </div>
+        <div class="date-stack">
+          <span><b>Depart</b> Tue, Jul 21</span>
+          <span><b>Arrive</b> Thu, Jul 23</span>
+          <span><b>Closing</b> Fri, Jul 24</span>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div><strong id="stat-miles">1,719</strong><span>planned miles</span></div>
+        <div><strong>3</strong><span>driving days</span></div>
+        <div><strong>2</strong><span>overnights</span></div>
+        <div><strong>3</strong><span>dogs aboard</span></div>
+      </div>
+    </section>
+
+    <section class="section route-section" id="route">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">01 · THE PLAN</p>
+          <h2>Choose your route personality</h2>
+          <p>
+            The recommended route trades a tiny amount of routing flexibility for the easiest possible
+            second-night dog policy: a Kimpton in Nashville with no number, size, breed, or fee restrictions.
+          </p>
+        </div>
+        <div class="route-toggle" role="group" aria-label="Select route">
+          <button class="route-button active" data-route="kimpton">Kimpton / Nashville</button>
+          <button class="route-button" data-route="bluegrass">Bluegrass / Georgetown</button>
+        </div>
+      </div>
+
+      <div class="recommendation-banner">
+        <div class="recommendation-icon">✓</div>
+        <div>
+          <b id="recommendation-title">Recommended: Kansas City → Nashville</b>
+          <span id="recommendation-copy">The most predictable three-dog hotel plan and three remarkably even driving legs.</span>
+        </div>
+      </div>
+
+      <div class="route-line" id="route-line" aria-label="Route overview"></div>
+      <div class="day-grid" id="day-grid"></div>
+
+      <div class="road-note">
+        <div class="road-note-icon">!</div>
+        <div>
+          <h3>I-40 Pigeon River Gorge</h3>
+          <p>
+            The corridor between Tennessee and North Carolina remains under long-term Hurricane Helene reconstruction.
+            Expect narrow lanes and slower traffic. Check DriveNC and Tennessee SmartWay the night before and again before leaving Nashville.
+          </p>
+          <div class="inline-links">
+            <a href="https://www.drivenc.gov/" target="_blank" rel="noopener">DriveNC</a>
+            <a href="https://smartway.tn.gov/" target="_blank" rel="noopener">Tennessee SmartWay</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section weather-section" id="weather">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">02 · LIVE CONDITIONS</p>
+          <h2>Weather along the corridor</h2>
+          <p>
+            Forecast cards use Open-Meteo and populate when the travel date is within its forecast window.
+            Active severe-weather alerts are pulled from the National Weather Service.
+          </p>
+        </div>
+        <button class="button button-dark" id="refresh-weather">Refresh weather</button>
+      </div>
+
+      <div class="weather-status" id="weather-status">Loading forecast…</div>
+      <div class="weather-grid" id="weather-grid"></div>
+
+      <div class="alerts-panel">
+        <div class="alerts-heading">
+          <h3>Active NWS alerts across CO · KS · MO · TN · NC · SC</h3>
+          <span id="alerts-updated">Checking…</span>
+        </div>
+        <div id="alerts-list"></div>
+      </div>
+    </section>
+
+    <section class="section hotels-section" id="hotels">
+      <div class="section-heading">
+        <p class="eyebrow">03 · SLEEP</p>
+        <h2>Hotel choices that account for all three dogs</h2>
+        <p>
+          “Pet-friendly” often means two pets maximum. The cards below separate broad brand promises,
+          third-party policy listings, and items that still need direct written confirmation.
+        </p>
+      </div>
+
+      <div class="hotel-night">
+        <div class="night-label">
+          <span>NIGHT 1</span>
+          <strong>Kansas City area · Tue, Jul 21</strong>
+        </div>
+
+        <article class="hotel-card hotel-card-featured">
+          <div class="hotel-card-top">
+            <div>
+              <span class="status status-confirm">Best upscale lead · confirm count</span>
+              <h3>The Fontaine</h3>
+              <p class="hotel-location">Country Club Plaza · Kansas City, Missouri</p>
+            </div>
+            <div class="hotel-badge">3-DOG LEAD</div>
+          </div>
+          <div class="hotel-facts">
+            <div><span>Dog size</span><b>Any size listed</b></div>
+            <div><span>Dog count</span><b>3 listed by BringFido</b></div>
+            <div><span>Pet fee</span><b>Official site: $75/stay</b></div>
+            <div><span>Parking</span><b>$30 self / $40 valet</b></div>
+          </div>
+          <p class="hotel-warning">
+            The hotel’s own site confirms pet-friendly rooms and a $75 fee but does not publish a pet-count limit.
+            BringFido currently lists three pets of any size and $75 per pet. Call the hotel directly and have all three dogs added to the reservation notes.
+          </p>
+          <div class="card-actions">
+            <a class="button button-primary" href="https://www.thefontainehotel.com/" target="_blank" rel="noopener">Official hotel site</a>
+            <a class="button button-outline" href="tel:+18167538800">Call 816-753-8800</a>
+            <a class="text-link" href="https://www.bringfido.com/lodging/378151" target="_blank" rel="noopener">View policy listing</a>
+          </div>
+          <div class="confirmation-box" data-key="fontaine">
+            <label><input type="checkbox" class="confirm-check" /> Confirmed directly with hotel</label>
+            <input class="confirm-note" type="text" placeholder="Rep name, total pet fee, confirmation number…" />
+          </div>
+        </article>
+
+        <div class="hotel-alternatives">
+          <article class="hotel-card compact">
+            <span class="status status-solid">Explicit three-pet listing</span>
+            <h3>Simmer Motel</h3>
+            <p class="hotel-location">Wamego, Kansas · roughly 1½ hours west of Kansas City</p>
+            <p>
+              BringFido lists three pets of any size. It is the clearest one-room policy, but stopping this early makes Day 2 substantially longer.
+            </p>
+            <div class="mini-facts"><span>3 any size</span><span>Free parking</span><span>Budget fallback</span></div>
+            <div class="card-actions">
+              <a class="button button-outline" href="https://www.visitwamego.com/explore/simmer-motel" target="_blank" rel="noopener">Property info</a>
+              <a class="text-link" href="https://www.bringfido.com/lodging/282799" target="_blank" rel="noopener">Policy listing</a>
+            </div>
+          </article>
+
+          <article class="hotel-card compact">
+            <span class="status status-two-room">Two-room fallback</span>
+            <h3>Crossroads Hotel</h3>
+            <p class="hotel-location">Downtown Kansas City</p>
+            <p>
+              Two dogs of any size are listed per room. Two rooms lets you split the pack 2+1 without a giant-dog weight problem.
+            </p>
+            <div class="mini-facts"><span>2 dogs / room</span><span>Any size</span><span>$50/stay listed</span></div>
+            <div class="card-actions">
+              <a class="button button-outline" href="https://crossroadshotelkc.com/" target="_blank" rel="noopener">Official hotel site</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="hotel-night">
+        <div class="night-label">
+          <span>NIGHT 2 · RECOMMENDED ROUTE</span>
+          <strong>Nashville · Wed, Jul 22</strong>
+        </div>
+
+        <article class="hotel-card hotel-card-featured kimpton-card">
+          <div class="hotel-card-top">
+            <div>
+              <span class="status status-solid">Policy-confirmed fit</span>
+              <h3>Kimpton Aertson Hotel</h3>
+              <p class="hotel-location">Midtown Nashville · near I-40</p>
+            </div>
+            <div class="hotel-badge">EASY YES</div>
+          </div>
+          <div class="hotel-facts">
+            <div><span>Dog size</span><b>No limit</b></div>
+            <div><span>Dog count</span><b>No limit</b></div>
+            <div><span>Breed</span><b>No restriction stated</b></div>
+            <div><span>Pet fee</span><b>$0</b></div>
+          </div>
+          <p>
+            This is the strongest hotel match on the entire trip. Kimpton’s published policy and the Aertson’s own page both say
+            there is no number or weight limit, and pets stay free. Ask for a pet-friendly floor and a room positioned for easy elevator access.
+          </p>
+          <div class="card-actions">
+            <a class="button button-primary" href="https://www.ihg.com/kimptonhotels/hotels/us/en/aertson-hotel-nashville-tn/bnaae/hoteldetail" target="_blank" rel="noopener">Book direct with IHG</a>
+            <a class="button button-outline" href="tel:+16153406000">Call hotel</a>
+            <a class="text-link" href="https://www.aertsonhotel.com/boutique-nashville-hotel-amenities/pet-friendly/" target="_blank" rel="noopener">Read pet policy</a>
+          </div>
+          <div class="confirmation-box" data-key="aertson">
+            <label><input type="checkbox" class="confirm-check" /> Reservation complete</label>
+            <input class="confirm-note" type="text" placeholder="Room type, confirmation number, parking notes…" />
+          </div>
+        </article>
+      </div>
+
+      <div class="hotel-night alternate-night">
+        <div class="night-label">
+          <span>NIGHT 2 · BLUEGRASS ALTERNATE</span>
+          <strong>Georgetown / Lexington · Wed, Jul 22</strong>
+        </div>
+
+        <div class="hotel-alternatives">
+          <article class="hotel-card compact">
+            <span class="status status-confirm">Best one-room alternate · call</span>
+            <h3>The B&amp;B at Queenslake</h3>
+            <p class="hotel-location">Georgetown, Kentucky · horse farm setting</p>
+            <p>
+              The official property says well-behaved pets are welcome; BringFido lists multiple pets of any size with no fee.
+              Confirm all three dogs and ask how resident farm animals are separated from guest dogs.
+            </p>
+            <div class="mini-facts"><span>Multiple pets listed</span><span>Any size listed</span><span>Free parking</span></div>
+            <div class="card-actions">
+              <a class="button button-outline" href="https://queenslake.com/bed-and-breakfast" target="_blank" rel="noopener">Official property site</a>
+              <a class="text-link" href="https://www.bringfido.com/lodging/1265113" target="_blank" rel="noopener">Policy listing</a>
+            </div>
+          </article>
+
+          <article class="hotel-card compact">
+            <span class="status status-two-room">Two rooms or exception</span>
+            <h3>21c Museum Hotel Lexington</h3>
+            <p class="hotel-location">Downtown Lexington</p>
+            <p>
+              A polished boutique fallback that lists two pets of any size. It works cleanly with two rooms, or possibly with a written third-dog exception.
+            </p>
+            <div class="mini-facts"><span>2 pets / room</span><span>Any size</span><span>$50/stay listed</span></div>
+            <div class="card-actions">
+              <a class="button button-outline" href="https://21cmuseumhotels.com/lexington/" target="_blank" rel="noopener">Official hotel site</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="call-script">
+        <p class="eyebrow">COPY-AND-READ PHONE SCRIPT</p>
+        <blockquote>
+          “We will have three dogs in one room: two are under 20 pounds and one is a 100-pound Mastiff.
+          Please confirm that all three are accepted, there is no breed restriction, and tell me the total pet fee.
+          Would you add all three dogs and the confirmation to the reservation notes?”
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section dogs-section" id="dogs">
+      <div class="section-heading">
+        <p class="eyebrow">04 · THE PACK</p>
+        <h2>Three-dog road logistics</h2>
+        <p>The Mastiff drives the heat, space, and hotel-policy decisions. The two small dogs drive the headcount problem.</p>
+      </div>
+
+      <div class="dog-grid">
+        <article>
+          <div class="dog-icon">☀</div>
+          <h3>July heat protocol</h3>
+          <ul>
+            <li>Pre-cool both vehicles before loading.</li>
+            <li>Use grass, not asphalt, for relief stops.</li>
+            <li>Watch the Mastiff for heavy panting, thick drool, wobbliness, or dark-red gums.</li>
+            <li>Never leave the dogs in a parked car—even for a “two-minute” check-in.</li>
+          </ul>
+        </article>
+        <article>
+          <div class="dog-icon">↔</div>
+          <h3>Stop rhythm</h3>
+          <ul>
+            <li>Plan a short break every 2–2½ hours.</li>
+            <li>Water at every stop; small meals rather than one large meal.</li>
+            <li>Keep leashes attached before doors or liftgates open.</li>
+            <li>One person handles check-in while the other stays with the vehicles.</li>
+          </ul>
+        </article>
+        <article>
+          <div class="dog-icon">＋</div>
+          <h3>Emergency kit</h3>
+          <ul>
+            <li>Rabies and vaccination records on paper and phone.</li>
+            <li>Normal food plus a three-day buffer; medications and vet contacts.</li>
+            <li>Cooling mat, towels, enzyme cleaner, waste bags, bowls, and 3+ gallons of water.</li>
+            <li>Current photo and microchip details for each dog.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="vet-strip">
+        <div>
+          <b>Save before departure</b>
+          <span>24/7 emergency veterinary hospitals near Kansas City, Nashville, Knoxville/Asheville, and Charleston.</span>
+        </div>
+        <a class="button button-dark" href="https://www.google.com/maps/search/24+hour+emergency+veterinarian+along+route+Broomfield+Kansas+City+Nashville+Asheville+Mount+Pleasant" target="_blank" rel="noopener">Search emergency vets</a>
+      </div>
+    </section>
+
+    <section class="section checklist-section" id="checklist">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">05 · PREP</p>
+          <h2>Countdown checklist</h2>
+          <p>Checks save locally in this browser. Nothing is uploaded.</p>
+        </div>
+        <button class="button button-outline" id="reset-checklist">Reset checklist</button>
+      </div>
+      <div class="checklist-grid" id="checklist-grid"></div>
+    </section>
+
+    <section class="section budget-section" id="budget">
+      <div class="section-heading">
+        <p class="eyebrow">06 · SPEND</p>
+        <h2>Editable trip budget</h2>
+        <p>Planning inputs are intentionally editable. Use the hotel’s confirmed total—not an aggregator estimate.</p>
+      </div>
+
+      <div class="budget-layout">
+        <div class="calculator-card">
+          <h3>Fuel estimator · both vehicles</h3>
+          <div class="form-grid">
+            <label>Trip miles<input id="trip-miles" type="number" step="1" /></label>
+            <label>Regular $ / gal<input id="regular-price" type="number" step="0.01" /></label>
+            <label>Premium $ / gal<input id="premium-price" type="number" step="0.01" /></label>
+            <label>Sequoia loaded MPG<input id="sequoia-mpg" type="number" step="0.1" /></label>
+            <label>X5 loaded MPG<input id="x5-mpg" type="number" step="0.1" /></label>
+          </div>
+          <div class="fuel-results">
+            <div><span>Sequoia fuel</span><strong id="sequoia-fuel">$0</strong></div>
+            <div><span>X5 fuel</span><strong id="x5-fuel">$0</strong></div>
+            <div class="total"><span>Combined fuel</span><strong id="combined-fuel">$0</strong></div>
+          </div>
+        </div>
+
+        <div class="calculator-card">
+          <h3>Trip total</h3>
+          <div class="form-grid">
+            <label>Night 1 room + tax<input id="night1-cost" type="number" step="1" /></label>
+            <label>Night 1 pet fee total<input id="night1-pet" type="number" step="1" /></label>
+            <label>Night 2 room + tax<input id="night2-cost" type="number" step="1" /></label>
+            <label>Parking + tolls<input id="parking-tolls" type="number" step="1" /></label>
+            <label>Meals + road supplies<input id="meals-supplies" type="number" step="1" /></label>
+          </div>
+          <div class="grand-total">
+            <span>Projected trip cost</span>
+            <strong id="grand-total">$0</strong>
+          </div>
+          <p class="fine-print">Moving containers, closing funds, and post-arrival expenses are not included.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section references-section" id="references">
+      <div class="section-heading">
+        <p class="eyebrow">07 · VERIFY</p>
+        <h2>Sources and day-of links</h2>
+        <p>Policies, rates, construction, and weather can change. These are the sources used to build the plan.</p>
+      </div>
+
+      <div class="reference-grid">
+        <a href="https://www.ihg.com/kimptonhotels/content/us/en/promos/pet-friendly-hotels" target="_blank" rel="noopener"><b>Kimpton pet policy</b><span>No fee, size limit, or pet-count limit.</span></a>
+        <a href="https://www.aertsonhotel.com/boutique-nashville-hotel-amenities/pet-friendly/" target="_blank" rel="noopener"><b>Kimpton Aertson</b><span>Property-specific pet details.</span></a>
+        <a href="https://www.thefontainehotel.com/the-hotel/faqs" target="_blank" rel="noopener"><b>The Fontaine FAQ</b><span>Official pet fee and hotel information.</span></a>
+        <a href="https://www.bringfido.com/lodging/378151" target="_blank" rel="noopener"><b>The Fontaine policy listing</b><span>Current three-pet listing; verify directly.</span></a>
+        <a href="https://queenslake.com/bed-and-breakfast" target="_blank" rel="noopener"><b>Queenslake B&amp;B</b><span>Official pet-friendly property page.</span></a>
+        <a href="https://www.drivenc.gov/" target="_blank" rel="noopener"><b>DriveNC</b><span>Live North Carolina traffic and closures.</span></a>
+        <a href="https://smartway.tn.gov/" target="_blank" rel="noopener"><b>Tennessee SmartWay</b><span>Live Tennessee traffic and incidents.</span></a>
+        <a href="https://maps.cotrip.org/" target="_blank" rel="noopener"><b>COtrip</b><span>Colorado road conditions and construction.</span></a>
+      </div>
+
+      <p class="source-date">Research refreshed July 6, 2026. Reconfirm hotel policies before booking and again 48 hours before arrival.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <b>REILEY · ROAD TRIP</b>
+      <span>Broomfield → Mount Pleasant · Jul 21–23, 2026</span>
+    </div>
+    <button id="print-page">Print / Save PDF</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
