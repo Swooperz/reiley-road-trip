@@ -88,11 +88,13 @@ nav a:hover { color: white; }
 .hero::after {
   content: "";
   position: absolute;
-  inset: auto -10% -180px -10%;
+  inset: auto -10% -285px -10%;
   height: 330px;
   background: var(--cream);
   border-radius: 50% 50% 0 0;
   transform: scaleX(1.2);
+  z-index: 1;
+  pointer-events: none;
 }
 .hero-content, .countdown-card, .hero-stats { position: relative; z-index: 2; }
 .hero-content { max-width: 850px; }
